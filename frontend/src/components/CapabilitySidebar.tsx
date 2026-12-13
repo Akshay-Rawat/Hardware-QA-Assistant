@@ -94,6 +94,12 @@ export function CapabilitySidebar({
                 {caps.sudoDmidecodeReady ? "Scoped Ready" : "Fallback (/proc)"}
               </span>
             </div>
+
+            {caps.demoMode && (
+              <p className="pt-1 text-[11px] leading-snug text-amber-200/90 border-t border-slate-800/80">
+                Simulated Linux laptop data is active (cloud/demo mode). Run locally to inspect your own device.
+              </p>
+            )}
           </div>
 
           <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 space-y-2">

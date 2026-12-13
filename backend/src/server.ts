@@ -1,6 +1,8 @@
 import "dotenv/config";
 import cors from "cors";
 import express, { Express, NextFunction, Request, Response } from "express";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { GEMINI_MODEL, isGeminiConfigured } from "./config/gemini.js";
 import { chatRouter } from "./routes/chat.routes.js";
@@ -13,6 +15,19 @@ export function createApp(): Express {
   app.use(express.json({ limit: "256kb" }));
 
   app.use("/api", chatRouter);
+
+  const frontendDistDir = path.resolve(import.meta.dirname, "../../frontend/dist");
+  const indexHtmlPath = path.join(frontendDistDir, "index.html");
+  if (existsSync(indexHtmlPath)) {
+    app.use(express.static(frontendDistDir));
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (req.method === "GET" && !req.path.startsWith("/api")) {
+        res.sendFile(indexHtmlPath);
+        return;
+      }
+      next();
+    });
+  }
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     const message = err instanceof Error ? err.message : "Internal server error";

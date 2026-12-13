@@ -17,6 +17,11 @@ test("Express routes expose health, capabilities, and input validation", async (
     const healthJson = (await healthRes.json()) as { ok: boolean };
     assert.equal(healthJson.ok, true);
 
+    const rootRes = await fetch(`http://127.0.0.1:${port}/`);
+    assert.equal(rootRes.status, 200);
+    const rootHtml = await rootRes.text();
+    assert.match(rootHtml, /<div id="root"><\/div>/);
+
     const capsRes = await fetch(`${base}/capabilities`);
     assert.equal(capsRes.status, 200);
     const capsJson = (await capsRes.json()) as {

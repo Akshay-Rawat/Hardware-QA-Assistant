@@ -89,3 +89,11 @@ Open `http://localhost:5173` in your browser.
 cd hardware-ai-assistant/backend
 npm test
 ```
+
+### 4. Deploying a Live Demo on Render (Single Web Service)
+
+This repository includes [render.yaml](render.yaml), which builds the React frontend (`frontend/dist`) and serves both the UI and `/api/*` from Express on a single URL.
+
+- Connect your GitHub repo on Render as a **Blueprint** (or **Web Service** using the build/start commands in `render.yaml`).
+- Set `GEMINI_API_KEY` in the Render dashboard.
+- `DEMO_MODE=true` is enabled in `render.yaml` so cloud visitors test against realistic Linux laptop fixtures (a hosted website cannot inspect a visitor's personal hardware due to browser sandboxing; clone and run locally to inspect your own machine).
