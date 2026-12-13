@@ -1,0 +1,15 @@
+# Environment variables & secrets (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

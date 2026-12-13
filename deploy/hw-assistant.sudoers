@@ -1,0 +1,9 @@
+# Example scoped sudoers configuration for Local Linux Hardware Q&A Assistant
+# Install with:
+#   sudo install -m 0440 deploy/hw-assistant.sudoers /etc/sudoers.d/hw-assistant
+#   sudo visudo -cf /etc/sudoers.d/hw-assistant
+#
+# Replace <USERNAME> with the unprivileged user running the Node.js backend.
+# Only read-only SMBIOS memory/system queries are allowed without a password.
+
+<USERNAME> ALL=(root) NOPASSWD: /usr/sbin/dmidecode -t memory, /usr/sbin/dmidecode -V
